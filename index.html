@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechSimples - Notícias de Tecnologia</title>
+  <meta name="description" content="Seu portal de notícias sobre tecnologia, IA, desenvolvimento e inovação." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css">  
+  <script src="https://kit.fontawesome.com/c2612623b7.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <button class="btn-icon hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+
+    <a class="logo" onclick="navigate('home')" href="#" role="button" aria-label="TechSimples - Ir para início">
+      <svg viewBox="0 0 28 28" fill="none">
+        <rect width="28" height="28" rx="7" fill="#0a9fa8"/>
+        <path d="M7 8h14M7 14h8M7 20h11" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      Tech<span>Simples</span>
+    </a>
+
+    <div class="search-wrap" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="searchInput" type="search" placeholder="Busque por notícias, análises etc..." aria-label="Buscar notícias"
+        onkeydown="if(event.key==='Enter') doSearch()" />
+    </div>
+
+    <div class="header-actions">
+      <button class="btn-icon" onclick="toggleTheme()" aria-label="Alternar tema" id="themeBtn">
+        <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+
+      <div id="authButtons">
+        <button class="btn btn-outline" onclick="navigate('login')"><span>Entrar</span>
+        <i class="fa-solid fa-user"></i> </button>
+        <button class="btn btn-primary" onclick="navigate('register')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+          <span>Criar conta</span>
+        </button>
+      </div>
+
+      <div id="userMenu" class="user-menu-wrap" style="display:none">
+        <button class="user-avatar" id="avatarBtn" onclick="toggleUserDropdown()" aria-expanded="false" aria-haspopup="true"></button>
+        <div class="user-dropdown" id="userDropdown" role="menu">
+          <div class="user-dropdown-name" id="dropdownName"></div>
+          <button onclick="navigate('profile')" role="menuitem">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Meu perfil
+          </button>
+          <button class="logout" onclick="logout()" role="menuitem">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Sair da conta
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- CATEGORY NAV -->
+<nav class="cat-nav" aria-label="Categorias">
+  <div class="cat-nav-inner" id="catNav"></div>
+</nav>
+
+<!-- PAGES -->
+<main>
+
+  <!-- HOME -->
+  <div class="page active" id="page-home">
+    <div class="main-grid">
+      <section aria-label="Últimas notícias">
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg>
+          Últimas Notícias
+        </h2>
+        <div class="article-list" id="articleList"></div>
+      </section>
+
+      <aside aria-label="Mais lidas">
+        <div class="sidebar">
+          <div class="sidebar-card">
+            <h2 class="section-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              Mais Lidas
+            </h2>
+            <div class="most-read-list" id="mostReadList"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ARTICLE -->
+  <div class="page" id="page-article">
+    <div class="article-page-wrap">
+      <article id="articleContent" aria-live="polite"></article>
+      <aside aria-label="Mais lidas">
+        <div class="sidebar">
+          <div class="sidebar-card">
+            <h2 class="section-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              Mais Lidas
+            </h2>
+            <div class="most-read-list" id="mostReadListArticle"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- SEARCH / CATEGORY RESULTS -->
+  <div class="page" id="page-search">
+    <div class="search-header">
+      <h2 id="searchResultTitle"></h2>
+      <p id="searchResultSub"></p>
+    </div>
+    <div class="main-grid" style="grid-template-columns:1fr">
+      <section>
+        <div class="article-list" id="searchResultList"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="page" id="page-profile">
+    <div class="profile-page" id="profileContent"></div>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="page" id="page-login">
+    <div class="auth-page">
+      <div class="auth-card">
+        <div class="auth-logo">
+          <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+            <rect width="28" height="28" rx="7" fill="#0a9fa8"/>
+            <path d="M7 8h14M7 14h8M7 20h11" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          Tech<span>Simples</span>
+        </div>
+        <h1 class="auth-title">Bem-vindo de volta</h1>
+        <p class="auth-sub">Entre com sua conta para continuar</p>
+
+        <div class="alert alert-error" id="loginAlert"></div>
+
+        <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
+          <div class="form-field">
+            <label class="form-label" for="loginEmail">E-mail</label>
+            <input class="form-input" id="loginEmail" type="email" placeholder="seu@email.com" autocomplete="email" required />
+            <span class="field-error" id="loginEmailErr">Informe um e-mail válido.</span>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="loginPassword">Senha</label>
+            <input class="form-input" id="loginPassword" type="password" placeholder="Sua senha" autocomplete="current-password" required />
+            <span class="field-error" id="loginPasswordErr">Informe sua senha.</span>
+          </div>
+          <button class="form-submit" type="submit" id="loginBtn">Entrar</button>
+        </form>
+        <p class="auth-divider">Não tem conta? <a onclick="navigate('register')">Criar conta grátis</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- REGISTER -->
+  <div class="page" id="page-register">
+    <div class="auth-page">
+      <div class="auth-card">
+        <div id="registerFormWrap">
+          <div class="auth-logo">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+              <rect width="28" height="28" rx="7" fill="#0a9fa8"/>
+              <path d="M7 8h14M7 14h8M7 20h11" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            Tech<span>Simples</span>
+          </div>
+          <h1 class="auth-title">Criar sua conta</h1>
+          <p class="auth-sub">Junte-se a milhares de leitores de tecnologia</p>
+
+          <div class="alert alert-error" id="registerAlert"></div>
+
+          <form id="registerForm" onsubmit="handleRegister(event)" novalidate>
+            <div class="form-field">
+              <label class="form-label" for="regName">Nome completo</label>
+              <input class="form-input" id="regName" type="text" placeholder="Seu nome" autocomplete="name" required />
+              <span class="field-error" id="regNameErr">Informe seu nome.</span>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="regEmail">E-mail</label>
+              <input class="form-input" id="regEmail" type="email" placeholder="seu@email.com" autocomplete="email" required />
+              <span class="field-error" id="regEmailErr">Informe um e-mail válido.</span>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="regPassword">Senha</label>
+              <input class="form-input" id="regPassword" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password" required />
+              <span class="field-error" id="regPasswordErr">A senha deve ter pelo menos 6 caracteres.</span>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="regConfirm">Confirmar senha</label>
+              <input class="form-input" id="regConfirm" type="password" placeholder="Repita a senha" autocomplete="new-password" required />
+              <span class="field-error" id="regConfirmErr">As senhas não coincidem.</span>
+            </div>
+            <button class="form-submit" type="submit" id="registerBtn">Criar conta</button>
+          </form>
+          <p class="auth-divider">Já tem conta? <a onclick="navigate('login')">Entrar</a></p>
+        </div>
+
+        <div id="registerSuccess" class="success-state" style="display:none">
+          <div class="success-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3>Conta criada!</h3>
+          <p id="successMsg">Bem-vindo ao TechSimples! Você já está conectado.</p>
+          <button class="btn btn-primary" style="margin:0 auto" onclick="navigate('home')">
+            Ir para o início
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Tech<span>Simples</span></div>
+    <div class="footer-links">
+      <a href="#" onclick="navigate('home')">Início</a>
+      <a href="#">Sobre</a>
+      <a href="#">Contato</a>
+      <a href="#">Privacidade</a>
+    </div>
+    <span class="footer-copy">&copy; 2026 TechSimples. Todos os direitos reservados.</span>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+<script src="./js/script.js"></script>
+</body>
+</html>
